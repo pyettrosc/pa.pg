@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathPro - Calculadora de PA e PG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #4D44DB;
+            --dark: #2F2E41;
+            --light: #F8F9FA;
+            --success: #28A745;
+            --info: #17A2B8;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f5f5f7;
+            color: var(--dark);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(108, 99, 255, 0.2);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .creator {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .calculator {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .calculator:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calculator h2 {
+            color: var(--primary);
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Roboto Mono', monospace;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background-color: var(--secondary);
+        }
+        
+        .results {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            font-family: 'Roboto Mono', monospace;
+        }
+        
+        .results h3 {
+            margin-top: 0;
+            color: var(--secondary);
+        }
+        
+        .sequence {
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card h3 {
+            color: var(--primary);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem 0;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MathPro</h1>
+            <p class="subtitle">Calculadora Avançada de Progressões Aritméticas e Geométricas</p>
+            <p class="creator">Desenvolvido por @pyettrosc</p>
+        </header>
+        
+        <div class="calculator-grid">
+            <div class="calculator" id="pa-calculator">
+                <h2>Progressão Aritmética (PA)</h2>
+                <div class="form-group">
+                    <label for="pa-a1">Primeiro termo (a₁):</label>
+                    <input type="number" id="pa-a1" step="any" placeholder="Ex: 2">
+                </div>
+                <div class="form-group">
+                    <label for="pa-d">Razão (d):</label>
+                    <input type="number" id="pa-d" step="any" placeholder="Ex: 3">
+                </div>
+                <div class="form-group">
+                    <label for="pa-n">Número de termos (n):</label>
+                    <input type="number" id="pa-n" min="1" placeholder="Ex: 10">
+                </div>
+                <button onclick="calculatePA()">Calcular PA</button>
+                <div class="results" id="pa-results" style="display: none;">
+                    <h3>Resultados</h3>
+                    <p><strong>Termo geral:</strong> aₙ = <span id="pa-general-term"></span></p>
+                    <p><strong>Último termo:</strong> aₙ = <span id="pa-last-term"></span></p>
+                    <p><strong>Soma dos termos:</strong> Sₙ = <span id="pa-sum"></span></p>
+                    <p><strong>Sequência:</strong></p>
+                    <div class="sequence" id="pa-sequence"></div>
+                </div>
+            </div>
+            
+            <div class="calculator" id="pg-calculator">
+                <h2>Progressão Geométrica (PG)</h2>
+                <div class="form-group">
+                    <label for="pg-a1">Primeiro termo (a₁):</label>
+                    <input type="number" id="pg-a1" step="any" placeholder="Ex: 2">
+                </div>
+                <div class="form-group">
+                    <label for="pg-q">Razão (q):</label>
+                    <input type="number" id="pg-q" step="any" placeholder="Ex: 3">
+                </div>
+                <div class="form-group">
+                    <label for="pg-n">Número de termos (n):</label>
+                    <input type="number" id="pg-n" min="1" placeholder="Ex: 10">
+                </div>
+                <button onclick="calculatePG()">Calcular PG</button>
+                <div class="results" id="pg-results" style="display: none;">
+                    <h3>Resultados</h3>
+                    <p><strong>Termo geral:</strong> aₙ = <span id="pg-general-term"></span></p>
+                    <p><strong>Último termo:</strong> aₙ = <span id="pg-last-term"></span></p>
+                    <p><strong>Soma dos termos:</strong> Sₙ = <span id="pg-sum"></span></p>
+                    <p><strong>Sequência:</strong></p>
+                    <div class="sequence" id="pg-sequence"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <h3>Precisão Científica</h3>
+                <p>Cálculos exatos com suporte para números decimais e grandes valores.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Interface Intuitiva</h3>
+                <p>Design limpo e responsivo que funciona em qualquer dispositivo.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Resultados Detalhados</h3>
+                <p>Obtenha não apenas o resultado final, mas toda a sequência gerada.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 MathPro - Todos os direitos reservados</p>
+            <p>Desenvolvido por <strong>@pyettrosc</strong></p>
+        </footer>
+    </div>
+    
+    <script>
+        function calculatePA() {
+            const a1 = parseFloat(document.getElementById('pa-a1').value);
+            const d = parseFloat(document.getElementById('pa-d').value);
+            const n = parseInt(document.getElementById('pa-n').value);
+            
+            if (isNaN(a1) || isNaN(d) || isNaN(n)) {
+                alert('Por favor, preencha todos os campos com valores válidos.');
+                return;
+            }
+            
+            const an = a1 + (n - 1) * d;
+            const sum = (n * (a1 + an)) / 2;
+            
+            // Gerar sequência
+            let sequence = [];
+            for (let i = 1; i <= n; i++) {
+                sequence.push(a1 + (i - 1) * d);
+            }
+            
+            // Exibir resultados
+            document.getElementById('pa-general-term').textContent = `${a1} + (n - 1) * ${d}`;
+            document.getElementById('pa-last-term').textContent = an;
+            document.getElementById('pa-sum').textContent = sum;
+            document.getElementById('pa-sequence').textContent = sequence.join(', ');
+            
+            document.getElementById('pa-results').style.display = 'block';
+        }
+        
+        function calculatePG() {
+            const a1 = parseFloat(document.getElementById('pg-a1').value);
+            const q = parseFloat(document.getElementById('pg-q').value);
+            const n = parseInt(document.getElementById('pg-n').value);
+            
+            if (isNaN(a1) || isNaN(q) || isNaN(n)) {
+                alert('Por favor, preencha todos os campos com valores válidos.');
+                return;
+            }
+            
+            const an = a1 * Math.pow(q, n - 1);
+            let sum;
+            
+            if (q === 1) {
+                sum = a1 * n;
+            } else {
+                sum = (a1 * (Math.pow(q, n) - 1)) / (q - 1);
+            }
+            
+            // Gerar sequência
+            let sequence = [];
+            for (let i = 1; i <= n; i++) {
+                sequence.push(a1 * Math.pow(q, i - 1));
+            }
+            
+            // Exibir resultados
+            document.getElementById('pg-general-term').textContent = `${a1} * ${q}^(n - 1)`;
+            document.getElementById('pg-last-term').textContent = an;
+            document.getElementById('pg-sum').textContent = sum;
+            document.getElementById('pg-sequence').textContent = sequence.join(', ');
+            
+            document.getElementById('pg-results').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
